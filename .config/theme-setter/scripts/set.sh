@@ -32,15 +32,15 @@ palette=$($parser --full-palette)
 {
     # $setters/wallpaper.sh 
     $setters/dms.sh ${palette[@]} $theme &
-    $setters/gtk.sh $theme $mode $tone $icons &
+    $setters/gtk.sh ${palette[@]} $theme $mode $tone $icons &
     # $setters/hypr.sh ${palette[@]} $cursors &
     $setters/kitty.sh ${palette[@]} &
     $setters/niri.sh ${palette[@]} $cursors &
     $setters/nvim.sh $theme $mode $tone &
-    $setters/obsidian.sh ${palette[@]} &
+    $setters/obsidian.sh $theme $mode $tone &
     $setters/okular.sh ${palette[@]} &
     $setters/plasma.sh $theme $mode $tone $icons $cursors &
-     $setters/quickshell.sh &
+    # $setters/quickshell.sh &
     # $setters/sddm.sh ${palette[@]} &
     $setters/spicetify.sh ${palette[@]} &
 } &> /dev/null
