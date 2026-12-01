@@ -1,6 +1,6 @@
 {
     "gruvbox": {
-        "icons": "Papirus-Brown",
+        "icons": "Newaita-reborn-ubuntu",
         "cursors": {
             "light": "Capitaine-Cursors-Gruvbox",
             "dark": "Capitaine-Cursors-Gruvbox-White"
@@ -91,7 +91,7 @@
         }
     },
     "catppuccin": {
-        "icons": "Papirus-Indigo",
+        "icons": "Newaita-reborn-fedora",
         "cursors": {
             "light": "Capitaine-Cursors",
             "dark": "Capitaine-Cursors-White"
@@ -156,7 +156,7 @@
         }
     },
     "rosepine": {
-        "icons": "Papirus-Violet",
+        "icons": "Newaita-reborn-deep-purple",
         "cursors": {
             "light": "Capitaine-Cursors",
             "dark": "Capitaine-Cursors-White"
