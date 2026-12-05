@@ -1,15 +1,22 @@
 #!/bin/bash
 # Update and install packages
-paru -Syu && paru -S \
-    plasma-login-manager dms-shell niri kitty starship \
-    neovim ranger nvtop htop obsidian dropbox discord obs-studio \
-    spotify-launcher spicetify-cli dolphin dolphin-plugins okular gwenview \
-    ttf-jetbrains-mono ttf-jetbrains-mono-nerd jq python-pipx \
-    python-pillow docker docker-buildx ripgrep wl-clipboard gnome-keyring \
-    xdg-desktop-portal-gnome xdg-desktop-portal-kde polkit-kde-agent \
-    systemsettings qt5-wayland qt6-wayland qt6ct zsh zsh-autosuggestions \
-    zsh-history-substring-search zsh-syntax-highlighting libappindicator-gtk3 \
+packages=(
+    # Envs, term, and term apps
+    plasma dms-shell niri kitty starship neovim ranger nvtop htop zsh \
+    zsh-autosuggestions zsh-history-substring-search zsh-syntax-highlighting \
+    # Fonts
+    ttf-jetbrains-mono ttf-jetbrains-mono-nerd \
+    # Apps
+    obsidian dropbox obs-studio discord spotify-launcher spicetify-cli \
+    dolphin dolphin-plugins okular gwenview \
+    # Dev
+    docker docker-buildx jq python-pipx python-pillow \
+    # Misc (Clipboard, gnome portals for Niri, etc)
+    ripgrep wl-clipboard qt5-wayland qt6-wayland qt6ct \
+    xdg-desktop-portal-gnome gnome-keyring libappindicator-gtk3 \
     archlinux-xdg-menu xwayland-satellite playerctl
+)
+paru -Syu && paru -S "${packages[@]}"
 
 # Copy config files
 sudo rsync -a .config .local .zshrc ~/
@@ -20,27 +27,11 @@ sudo cp .config/theme-setter/bin/* /usr/local/bin/
 # Create sym links for local icons
 sudo ln -s ~/.local/share/icons/* /usr/share/icons
 
-# Setup sddm
-if [ ! -d "/etc/sddm.conf.d" ]; then
-    sudo mkdir /etc/sddm.conf.d
-fi
-
-if [ ! -d "/usr/share/sddm/themes" ]; then
-    sudo mkdir -p /usr/share/sddm/themes
-fi
-
-sudo cp .local/share/sddm/default.conf /etc/sddm.conf.d
-sudo cp -r .local/share/sddm/themes/dynamic /usr/share/sddm/themes
-
-sudo chown $USER:$USER \
-    /usr/share/sddm/themes/dynamic/Main.qml \
-    /usr/share/sddm/themes/dynamic/background.jpg
-
-# Set Breeze theme and color scheme
+# Set Breeze theme, color scheme, icons, and cursors
 lookandfeeltool -a org.kde.breezedark.desktop
-plasma-apply-colorscheme \
-    "$(get-theme --theme)-$(get-theme --mode)-$(get-theme --tone)"
-/usr/lib/plasma-changeicons Newaita-reborn-fedora
+.config/theme-setter/setters/plasma.sh \
+    $(get-theme --theme) $(get-theme --mode) $(get-theme --tone) \
+    $(get-theme --icons) $(get-theme --cursors)
 
 # Set dark color scheme for GTK
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
@@ -49,7 +40,7 @@ gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 systemctl --user enable --now dms
 
 # Enable systemd services
-sudo systemctl enable bluetooth docker sddm
+sudo systemctl enable plasmalogin bluetooth docker
 
 # Add user to Docker group
 sudo gpasswd -a $USER docker
