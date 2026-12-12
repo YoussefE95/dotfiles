@@ -30,7 +30,7 @@ cursors=$($parser --cursors)
 palette=$($parser --full-palette)
 
 {
-    $setters/wallpaper.sh $theme 
+    $setters/wallpaper.sh
     $setters/dms.sh ${palette[@]} $theme &
     $setters/gtk.sh ${palette[@]} $theme $mode $tone $icons &
     $setters/kitty.sh ${palette[@]} &
